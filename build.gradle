@@ -610,6 +610,7 @@ project.tasks.register("ijRunConfigurationsSetup", Copy) {
             return line.replace("PATH_SEPARATOR", File.pathSeparator)
         })
         copy.mustRunAfter(project.tasks.ijCodeSetup)
+        copy.dependsOn("ijJacocoAgent")
 }
 
 project.configurations.register("jacocoAgent") {
@@ -643,7 +644,6 @@ project.tasks.register('ijConfigure') {
         task.description = "Install IntelliJ template files as files for IntelliJ to use in .idea directory"
         task.dependsOn(project.tasks.ijCodeSetup)
         task.dependsOn(project.tasks.ijRunConfigurationsSetup)
-        task.dependsOn(project.tasks.ijJacocoAgent)
         task.dependsOn(BuildUtils.getConfigsProject(project).tasks.configSetup)
 }
 

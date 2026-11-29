@@ -49,6 +49,7 @@ clientAPIs/*
 .idea/runConfigurations/LabKeyEmbedded_Dev.xml
 .idea/runConfigurations/LabKeyEmbedded_Dev_JaCoCo.xml
 .idea/runConfigurations/Spring_Boot_LabKey_Embedded_Tomcat_Dev.xml
+.idea/runConfigurations/Spring_Boot_LabKey_Embedded_Tomcat_Dev__JaCoCo_.xml
 .idea/gradle.xml
 .idea/compiler.xml
 .idea/misc.xml

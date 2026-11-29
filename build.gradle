@@ -519,7 +519,7 @@ subprojects {
                 }
             })
     }
-    
+
     project.tasks.register("allDepInsight", DependencyInsightReportTask) {
             DependencyInsightReportTask t ->
                 t.group = "Help"
@@ -612,6 +612,22 @@ project.tasks.register("ijRunConfigurationsSetup", Copy) {
         copy.mustRunAfter(project.tasks.ijCodeSetup)
 }
 
+project.configurations.register("jacocoAgent") {
+    description = "JaCoCo agent used by the \"(JaCoCo)\" IntelliJ run configuration"
+    canBeConsumed = false
+    transitive = false
+}
+project.dependencies.add("jacocoAgent", "org.jacoco:org.jacoco.agent:${jacocoVersion}:runtime")
+
+project.tasks.register("ijJacocoAgent", Copy) {
+    Copy copy ->
+        copy.group = GroupNames.INIT
+        copy.description = "Copy the JaCoCo agent to build/jacoco/jacocoagent.jar for the \"(JaCoCo)\" run configuration; rerun after a root clean"
+        copy.from(project.configurations.named("jacocoAgent"))
+        copy.into(project.layout.buildDirectory.dir("jacoco"))
+        copy.rename({ String name -> "jacocoagent.jar" })
+}
+
 project.tasks.register("ijCodeSetup", Copy) {
     Copy copy ->
         copy.group = GroupNames.INIT
@@ -627,6 +643,7 @@ project.tasks.register('ijConfigure') {
         task.description = "Install IntelliJ template files as files for IntelliJ to use in .idea directory"
         task.dependsOn(project.tasks.ijCodeSetup)
         task.dependsOn(project.tasks.ijRunConfigurationsSetup)
+        task.dependsOn(project.tasks.ijJacocoAgent)
         task.dependsOn(BuildUtils.getConfigsProject(project).tasks.configSetup)
 }
 

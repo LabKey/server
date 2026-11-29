@@ -17,7 +17,7 @@ distributions/
 labkey-api-*/
 labkey-ui-components/
 remoteapi/
-server/modules/ 
+server/modules/
 server/testAutomation/
 tools/
 clientAPIs/*
@@ -47,6 +47,7 @@ clientAPIs/*
 .idea/runConfigurations/LabKey_Dev.xml
 .idea/runConfigurations/LabKey_Production.xml
 .idea/runConfigurations/LabKeyEmbedded_Dev.xml
+.idea/runConfigurations/LabKeyEmbedded_Dev_JaCoCo.xml
 .idea/runConfigurations/Spring_Boot_LabKey_Embedded_Tomcat_Dev.xml
 .idea/gradle.xml
 .idea/compiler.xml

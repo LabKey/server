@@ -14,6 +14,7 @@ plugins {
 // 'dependency-management' plugin doesn't allow us to use 'resolutionStrategy.force' to lock versions
 ext['log4j2.version'] = log4j2Version
 ext['netty.version'] = nettyVersion
+ext['jackson-2-bom.version'] = jacksonVersion
 
 sourceSets {
     main {

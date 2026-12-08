@@ -79,8 +79,8 @@ allprojects {
                 options.errorprone {
                     disableAllChecks = true
                     disableWarningsInGeneratedCode = true
-                    error("StreamResourceLeak", "MustBeClosedChecker")
-                    warn("CompileTimeConstant", "DereferenceWithNullBranch", "EqualsIncompatibleType", "LockNotBeforeTry",
+                    error("CompileTimeConstant", "MustBeClosedChecker", "StreamResourceLeak")
+                    warn("DereferenceWithNullBranch", "EqualsIncompatibleType", "LockNotBeforeTry",
                             "NonAtomicVolatileUpdate", "NullAway", "WaitNotInLoop")
                     option("NullAway:OnlyNullMarked", "true")
                     option("NullAway:AcknowledgeRestrictiveAnnotations", "true")

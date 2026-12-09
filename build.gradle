@@ -523,7 +523,7 @@ subprojects {
                 }
             })
     }
-    
+
     project.tasks.register("allDepInsight", DependencyInsightReportTask) {
             DependencyInsightReportTask t ->
                 t.group = "Help"
@@ -614,6 +614,23 @@ project.tasks.register("ijRunConfigurationsSetup", Copy) {
             return line.replace("PATH_SEPARATOR", File.pathSeparator)
         })
         copy.mustRunAfter(project.tasks.ijCodeSetup)
+        copy.dependsOn("ijJacocoAgent")
+}
+
+project.configurations.register("jacocoAgent") {
+    description = "JaCoCo agent used by the \"(JaCoCo)\" IntelliJ run configuration"
+    canBeConsumed = false
+    transitive = false
+}
+project.dependencies.add("jacocoAgent", "org.jacoco:org.jacoco.agent:${jacocoVersion}:runtime")
+
+project.tasks.register("ijJacocoAgent", Copy) {
+    Copy copy ->
+        copy.group = GroupNames.INIT
+        copy.description = "Copy the JaCoCo agent to build/jacoco/jacocoagent.jar for the \"(JaCoCo)\" run configuration; rerun after a root clean"
+        copy.from(project.configurations.named("jacocoAgent"))
+        copy.into(project.layout.buildDirectory.dir("jacoco"))
+        copy.rename({ String name -> "jacocoagent.jar" })
 }
 
 project.tasks.register("ijCodeSetup", Copy) {

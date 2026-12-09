@@ -196,6 +196,10 @@
       <searchConfiguration name="XMLInputFactory.newInstance()" text="javax.xml.parsers.DocumentBuilderFactory.newInstance()" recursive="true" caseInsensitive="true" type="JAVA" pattern_context="default">
         <constraint name="__context__" within="" contains="" />
       </searchConfiguration>
+      <searchConfiguration name="ServletResponse.reset() discards filter headers and cookies" uuid="c9f9bbce-1538-3eac-a0b1-fdede7563d27" suppressId="ServletResponseReset" problemDescriptor="Use ResponseHelper.resetContent() or ResponseHelper.resetBody() instead: ServletResponse.reset() also discards CSP and other security headers set by filters, and cookies" text="$response$.reset()" recursive="true" caseInsensitive="true" type="JAVA" pattern_context="default">
+        <constraint name="__context__" within="" contains="" />
+        <constraint name="response" nameOfExprType="jakarta\.servlet\.ServletResponse" exprTypeWithinHierarchy="true" within="" contains="" />
+      </searchConfiguration>
       <searchConfiguration name="SchemaFactory.newInstance()" description="XML parsers should always be configured to protect against XXE — use XmlBeansUtil.schemaFactory()" suppressId="SchemaFactory" text="javax.xml.validation.SchemaFactory.newInstance($schemaLanguage$)" recursive="true" caseInsensitive="true" type="JAVA" pattern_context="default">
         <constraint name="__context__" within="" contains="" />
         <constraint name="schemaLanguage" minCount="0" maxCount="2147483647" within="" contains="" />
@@ -207,6 +211,7 @@
     <inspection_tool class="UnnecessaryUnboxing" enabled="false" level="WARNING" enabled_by_default="false" />
     <inspection_tool class="UnnecessaryUnicodeEscape" enabled="false" level="WARNING" enabled_by_default="false" />
     <inspection_tool class="UseOfObsoleteAssert" enabled="true" level="ERROR" enabled_by_default="true" />
+    <inspection_tool class="c9f9bbce-1538-3eac-a0b1-fdede7563d27" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />
     <inspection_tool class="d56d8310-07b3-3ff8-b7d2-615687fc1df2" enabled="true" level="ERROR" enabled_by_default="true" editorAttributes="ERRORS_ATTRIBUTES" />
   </profile>
 </component>

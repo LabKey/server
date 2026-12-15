@@ -29,7 +29,9 @@ allprojects {
             suppressionFile = "${project.rootProject.rootDir}/dependencyCheckSuppression.xml"
             analyzers {
                 assemblyEnabled = false // Sets whether the .NET Assembly Analyzer should be used.
-                nodeEnabled = false // Sets whether the Node.js Analyzer should be used.
+                nodePackage {
+                    enabled = false
+                }
                 nodeAudit {
                     enabled = false
                 }
@@ -79,8 +81,8 @@ allprojects {
                 options.errorprone {
                     disableAllChecks = true
                     disableWarningsInGeneratedCode = true
-                    error("StreamResourceLeak", "MustBeClosedChecker")
-                    warn("CompileTimeConstant", "DereferenceWithNullBranch", "EqualsIncompatibleType", "LockNotBeforeTry",
+                    error("CompileTimeConstant", "MustBeClosedChecker", "StreamResourceLeak")
+                    warn("DereferenceWithNullBranch", "EqualsIncompatibleType", "LockNotBeforeTry",
                             "NonAtomicVolatileUpdate", "NullAway", "WaitNotInLoop")
                     option("NullAway:OnlyNullMarked", "true")
                     option("NullAway:AcknowledgeRestrictiveAnnotations", "true")
@@ -229,6 +231,9 @@ allprojects {
                     force "io.opentelemetry:opentelemetry-api:${openTelemetryVersion}"
                     //  spring-ai pulls a different version of antr-ST4 than the version pulled by query (via antlr)
                     force "org.antlr:ST4:${antlrST4Version}"
+                    // api (via Mockito) and mfa (via Duo SDK) pull different byte-buddy versions
+                    force "net.bytebuddy:byte-buddy:${byteBuddyVersion}"
+                    force "net.bytebuddy:byte-buddy-agent:${byteBuddyVersion}"
                     // different spring-ai artifacts (e.g. spring-ai-transformers) pull different antlr4-runtime versions than ST4 does
                     force "org.antlr:antlr4-runtime:${antlr4RuntimeVersion}"
                     // also it pulls in a bunch of com.google.api dependencies which conflict with DiscvrLabKeyModules:SequenceAnalysis and wnprc-modules:WNPRC_EHR
@@ -343,6 +348,7 @@ allprojects {
 
                     // Reactor - transitive dependency via azure-core; force for version consistency across modules
                     force "io.projectreactor:reactor-core:${reactorCoreVersion}"
+                    force "io.projectreactor.netty:reactor-netty-http:${reactorNettyVersion}"
 
                     // Netty - transitive dependency via azure-core-http-netty; force for various CVEs
                     force "io.netty:netty-buffer:${nettyVersion}"
@@ -385,7 +391,7 @@ allprojects {
                     force "org.json:json:${orgJsonVersion}"
                     force "org.ow2.asm:asm:${asmVersion}"
                     // force junit and hamcrest versions to be consistent with what comes from labkey-client-api.
-                    // The hamcrest dependencies come through transitively from jackson, junit, jmock
+                    // The hamcrest dependencies come through transitively from jackson, junit
                     force "org.hamcrest:hamcrest:${hamcrestVersion}"
                     force "junit:junit:${junitVersion}"
                     // SAML brings these in transitively

@@ -221,4 +221,14 @@
         <cve>CVE-2023-2976</cve>
         <cve>CVE-2020-8908</cve>
     </suppress>
+
+    <!-- [FP]: NVD's "5.5-beta1 and earlier" range matches the 5.5 GA release; both CVEs were fixed in 5.4.3 -->
+    <suppress>
+        <notes><![CDATA[
+   file name: httpcore5-5.5.jar, httpcore5-h2-5.5.jar
+   ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.apache\.httpcomponents\.core5/httpcore5(-h2)?@5\.5$</packageUrl>
+        <cve>CVE-2026-54399</cve>
+        <cve>CVE-2026-54428</cve>
+    </suppress>
 </suppressions>

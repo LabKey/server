@@ -15,6 +15,8 @@
  */
 package org.labkey.embedded;
 
+import org.apache.catalina.connector.Request;
+import org.apache.catalina.connector.Response;
 import org.apache.catalina.valves.ErrorReportValve;
 
 /** Issue 52415: Allow for Configuration of Default Error Page */
@@ -24,5 +26,12 @@ public class LabKeyErrorReportValve extends ErrorReportValve
     {
         // Don't show Tomcat version info on its 404 and other error pages
         setShowServerInfo(false);
+    }
+
+    @Override
+    protected void report(Request request, Response response, Throwable throwable)
+    {
+        // GH Issue 1991: Don't expose exception class or message, e.g., from Tomcat's rejection of malformed URLs
+        super.report(request, response, null);
     }
 }

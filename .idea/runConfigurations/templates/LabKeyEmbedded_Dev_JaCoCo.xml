@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Spring Boot LabKey Embedded Tomcat Dev (JaCoCo)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="labkey-server.server.embedded.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="org.labkey.embedded.LabKeyServer" />
+    <option name="HIDE_BANNER" value="true" />
+    <option name="ENABLE_JMX_AGENT" value="false" />
+    <option name="VM_PARAMETERS" value="--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.desktop/java.awt.font=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED -Ddevmode=true -javaagent:$PROJECT_DIR$/build/jacoco/jacocoagent.jar=output=tcpserver,address=127.0.0.1,port=6300,includes=org.labkey.*" />
+    <option name="WORKING_DIRECTORY" value="file://$PROJECT_DIR$/build/deploy/embedded" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <option name="ALTERNATIVE_JRE_PATH" value="labkey" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

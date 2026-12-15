@@ -29,7 +29,9 @@ allprojects {
             suppressionFile = "${project.rootProject.rootDir}/dependencyCheckSuppression.xml"
             analyzers {
                 assemblyEnabled = false // Sets whether the .NET Assembly Analyzer should be used.
-                nodeEnabled = false // Sets whether the Node.js Analyzer should be used.
+                nodePackage {
+                    enabled = false
+                }
                 nodeAudit {
                     enabled = false
                 }

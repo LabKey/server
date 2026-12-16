@@ -63,15 +63,20 @@ public class LabKeyServer
     private static final String JARS_TO_SKIP = "tomcat.util.scan.StandardJarScanFilter.jarsToSkip";
     private static final String JARS_TO_SCAN = "tomcat.util.scan.StandardJarScanFilter.jarsToScan";
 
-    static final String MAX_TOTAL_CONNECTIONS_DEFAULT = "50";
-    static final String MAX_IDLE_DEFAULT = "10";
-    static final String MAX_WAIT_MILLIS_DEFAULT = "120000";
-    static final String ACCESS_TO_CONNECTION_ALLOWED_DEFAULT = "true";
-    static final String VALIDATION_QUERY_DEFAULT = "SELECT 1";
-    // Kanban 2364: Postgres backends never release cached catalog memory, so recycle idle and long-lived connections
-    static final String TIME_BETWEEN_EVICTION_RUNS_MILLIS_DEFAULT = "30000";
-    static final String MIN_EVICTABLE_IDLE_TIME_MILLIS_DEFAULT = "300000";
-    static final String MAX_CONN_LIFETIME_MILLIS_DEFAULT = "3600000";
+    /** Pool settings applied to every JDBC data source unless its configuration sets them */
+    static final Map<String, String> DATA_SOURCE_DEFAULTS = Map.of(
+        "maxTotal", "50",
+        "maxIdle", "10",
+        "maxWaitMillis", "120000",
+        "accessToUnderlyingConnectionAllowed", "true",
+        "validationQuery", "SELECT 1",
+        // Kanban 2364: Postgres backends never release cached catalog memory, so recycle idle and long-lived connections
+        "timeBetweenEvictionRunsMillis", "30000",
+        "minEvictableIdleTimeMillis", "300000",
+        "maxConnLifetimeMillis", "3600000",
+        // Otherwise DBCP logs a WARN with a stack trace for every connection that reaches maxConnLifetimeMillis
+        "logExpiredConnections", "false"
+    );
 
     public static void main(String[] args)
     {
@@ -295,6 +300,7 @@ public class LabKeyServer
         Map<Integer, String> timeBetweenEvictionRunsMillis,
         Map<Integer, String> minEvictableIdleTimeMillis,
         Map<Integer, String> maxConnLifetimeMillis,
+        Map<Integer, String> logExpiredConnections,
         Map<Integer, String> displayName,
         Map<Integer, String> logQueries,
         Map<String, Map<String, Map<String, String>>> resources,

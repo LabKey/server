@@ -23,14 +23,7 @@ import org.labkey.bootstrap.ConfigException;
 import javax.sql.DataSource;
 import java.util.Map;
 
-import static org.labkey.embedded.LabKeyServer.ACCESS_TO_CONNECTION_ALLOWED_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_CONN_LIFETIME_MILLIS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_IDLE_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_TOTAL_CONNECTIONS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_WAIT_MILLIS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MIN_EVICTABLE_IDLE_TIME_MILLIS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.TIME_BETWEEN_EVICTION_RUNS_MILLIS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.VALIDATION_QUERY_DEFAULT;
+import static org.labkey.embedded.LabKeyServer.DATA_SOURCE_DEFAULTS;
 
 public enum ResourceType
 {
@@ -41,14 +34,7 @@ public enum ResourceType
                 {
                     Map<String, String> result = super.mergeWithDefaults(props);
                     result.putIfAbsent("type", DataSource.class.getName());
-                    result.putIfAbsent("maxTotal", MAX_TOTAL_CONNECTIONS_DEFAULT);
-                    result.putIfAbsent("maxIdle", MAX_IDLE_DEFAULT);
-                    result.putIfAbsent("maxWaitMillis", MAX_WAIT_MILLIS_DEFAULT);
-                    result.putIfAbsent("accessToUnderlyingConnectionAllowed", ACCESS_TO_CONNECTION_ALLOWED_DEFAULT);
-                    result.putIfAbsent("validationQuery", VALIDATION_QUERY_DEFAULT);
-                    result.putIfAbsent("timeBetweenEvictionRunsMillis", TIME_BETWEEN_EVICTION_RUNS_MILLIS_DEFAULT);
-                    result.putIfAbsent("minEvictableIdleTimeMillis", MIN_EVICTABLE_IDLE_TIME_MILLIS_DEFAULT);
-                    result.putIfAbsent("maxConnLifetimeMillis", MAX_CONN_LIFETIME_MILLIS_DEFAULT);
+                    DATA_SOURCE_DEFAULTS.forEach(result::putIfAbsent);
                     return result;
                 }
 

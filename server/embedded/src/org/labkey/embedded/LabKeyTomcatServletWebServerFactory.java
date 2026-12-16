@@ -340,14 +340,15 @@ class LabKeyTomcatServletWebServerFactory extends TomcatServletWebServerFactory
             dataSourceResource.setProperty("password", props.password().get(i));
             dataSourceResource.setProperty("username", props.username().get(i));
 
-            dataSourceResource.setProperty("maxTotal", getPropValue(props.maxTotal(), i, LabKeyServer.MAX_TOTAL_CONNECTIONS_DEFAULT, "maxTotal"));
-            dataSourceResource.setProperty("maxIdle", getPropValue(props.maxIdle(), i, LabKeyServer.MAX_IDLE_DEFAULT, "maxIdle"));
-            dataSourceResource.setProperty("maxWaitMillis", getPropValue(props.maxWaitMillis(), i, LabKeyServer.MAX_WAIT_MILLIS_DEFAULT, "maxWaitMillis"));
-            dataSourceResource.setProperty("accessToUnderlyingConnectionAllowed", getPropValue(props.accessToUnderlyingConnectionAllowed(), i, LabKeyServer.ACCESS_TO_CONNECTION_ALLOWED_DEFAULT, "accessToUnderlyingConnectionAllowed"));
-            dataSourceResource.setProperty("validationQuery", getPropValue(props.validationQuery(), i, LabKeyServer.VALIDATION_QUERY_DEFAULT, "validationQuery"));
-            dataSourceResource.setProperty("timeBetweenEvictionRunsMillis", getPropValue(props.timeBetweenEvictionRunsMillis(), i, LabKeyServer.TIME_BETWEEN_EVICTION_RUNS_MILLIS_DEFAULT, "timeBetweenEvictionRunsMillis"));
-            dataSourceResource.setProperty("minEvictableIdleTimeMillis", getPropValue(props.minEvictableIdleTimeMillis(), i, LabKeyServer.MIN_EVICTABLE_IDLE_TIME_MILLIS_DEFAULT, "minEvictableIdleTimeMillis"));
-            dataSourceResource.setProperty("maxConnLifetimeMillis", getPropValue(props.maxConnLifetimeMillis(), i, LabKeyServer.MAX_CONN_LIFETIME_MILLIS_DEFAULT, "maxConnLifetimeMillis"));
+            setPoolProperty(dataSourceResource, "maxTotal", props.maxTotal(), i);
+            setPoolProperty(dataSourceResource, "maxIdle", props.maxIdle(), i);
+            setPoolProperty(dataSourceResource, "maxWaitMillis", props.maxWaitMillis(), i);
+            setPoolProperty(dataSourceResource, "accessToUnderlyingConnectionAllowed", props.accessToUnderlyingConnectionAllowed(), i);
+            setPoolProperty(dataSourceResource, "validationQuery", props.validationQuery(), i);
+            setPoolProperty(dataSourceResource, "timeBetweenEvictionRunsMillis", props.timeBetweenEvictionRunsMillis(), i);
+            setPoolProperty(dataSourceResource, "minEvictableIdleTimeMillis", props.minEvictableIdleTimeMillis(), i);
+            setPoolProperty(dataSourceResource, "maxConnLifetimeMillis", props.maxConnLifetimeMillis(), i);
+            setPoolProperty(dataSourceResource, "logExpiredConnections", props.logExpiredConnections(), i);
 
             // These two properties are handled differently, as separate parameters
             String displayName = getPropValue(props.displayName(), i, null, "displayName");
@@ -390,6 +391,11 @@ class LabKeyTomcatServletWebServerFactory extends TomcatServletWebServerFactory
                 resourceType.addResource(name, entry.getValue(), context);
             }
         }
+    }
+
+    private void setPoolProperty(ContextResource resource, String propName, Map<Integer, String> propValues, int resourceKey)
+    {
+        resource.setProperty(propName, getPropValue(propValues, resourceKey, LabKeyServer.DATA_SOURCE_DEFAULTS.get(propName), propName));
     }
 
     private String getPropValue(Map<Integer, String> propValues, Integer resourceKey, String defaultValue, String propName)

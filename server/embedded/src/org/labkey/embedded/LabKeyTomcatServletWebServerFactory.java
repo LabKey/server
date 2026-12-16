@@ -345,6 +345,9 @@ class LabKeyTomcatServletWebServerFactory extends TomcatServletWebServerFactory
             dataSourceResource.setProperty("maxWaitMillis", getPropValue(props.maxWaitMillis(), i, LabKeyServer.MAX_WAIT_MILLIS_DEFAULT, "maxWaitMillis"));
             dataSourceResource.setProperty("accessToUnderlyingConnectionAllowed", getPropValue(props.accessToUnderlyingConnectionAllowed(), i, LabKeyServer.ACCESS_TO_CONNECTION_ALLOWED_DEFAULT, "accessToUnderlyingConnectionAllowed"));
             dataSourceResource.setProperty("validationQuery", getPropValue(props.validationQuery(), i, LabKeyServer.VALIDATION_QUERY_DEFAULT, "validationQuery"));
+            dataSourceResource.setProperty("timeBetweenEvictionRunsMillis", getPropValue(props.timeBetweenEvictionRunsMillis(), i, LabKeyServer.TIME_BETWEEN_EVICTION_RUNS_MILLIS_DEFAULT, "timeBetweenEvictionRunsMillis"));
+            dataSourceResource.setProperty("minEvictableIdleTimeMillis", getPropValue(props.minEvictableIdleTimeMillis(), i, LabKeyServer.MIN_EVICTABLE_IDLE_TIME_MILLIS_DEFAULT, "minEvictableIdleTimeMillis"));
+            dataSourceResource.setProperty("maxConnLifetimeMillis", getPropValue(props.maxConnLifetimeMillis(), i, LabKeyServer.MAX_CONN_LIFETIME_MILLIS_DEFAULT, "maxConnLifetimeMillis"));
 
             // These two properties are handled differently, as separate parameters
             String displayName = getPropValue(props.displayName(), i, null, "displayName");

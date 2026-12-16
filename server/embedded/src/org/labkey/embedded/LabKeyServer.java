@@ -68,6 +68,10 @@ public class LabKeyServer
     static final String MAX_WAIT_MILLIS_DEFAULT = "120000";
     static final String ACCESS_TO_CONNECTION_ALLOWED_DEFAULT = "true";
     static final String VALIDATION_QUERY_DEFAULT = "SELECT 1";
+    // Kanban 2364: Postgres backends never release cached catalog memory, so recycle idle and long-lived connections
+    static final String TIME_BETWEEN_EVICTION_RUNS_MILLIS_DEFAULT = "30000";
+    static final String MIN_EVICTABLE_IDLE_TIME_MILLIS_DEFAULT = "300000";
+    static final String MAX_CONN_LIFETIME_MILLIS_DEFAULT = "3600000";
 
     public static void main(String[] args)
     {
@@ -288,6 +292,9 @@ public class LabKeyServer
         Map<Integer, String> maxWaitMillis,
         Map<Integer, String> accessToUnderlyingConnectionAllowed,
         Map<Integer, String> validationQuery,
+        Map<Integer, String> timeBetweenEvictionRunsMillis,
+        Map<Integer, String> minEvictableIdleTimeMillis,
+        Map<Integer, String> maxConnLifetimeMillis,
         Map<Integer, String> displayName,
         Map<Integer, String> logQueries,
         Map<String, Map<String, Map<String, String>>> resources,

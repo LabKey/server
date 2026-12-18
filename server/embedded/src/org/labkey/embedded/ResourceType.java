@@ -19,15 +19,10 @@ import org.apache.catalina.core.StandardContext;
 import org.apache.tomcat.util.collections.CaseInsensitiveKeyMap;
 import org.apache.tomcat.util.descriptor.web.ContextResource;
 import org.labkey.bootstrap.ConfigException;
+import org.labkey.embedded.LabKeyServer.PoolProperty;
 
 import javax.sql.DataSource;
 import java.util.Map;
-
-import static org.labkey.embedded.LabKeyServer.ACCESS_TO_CONNECTION_ALLOWED_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_IDLE_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_TOTAL_CONNECTIONS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.MAX_WAIT_MILLIS_DEFAULT;
-import static org.labkey.embedded.LabKeyServer.VALIDATION_QUERY_DEFAULT;
 
 public enum ResourceType
 {
@@ -38,11 +33,8 @@ public enum ResourceType
                 {
                     Map<String, String> result = super.mergeWithDefaults(props);
                     result.putIfAbsent("type", DataSource.class.getName());
-                    result.putIfAbsent("maxTotal", MAX_TOTAL_CONNECTIONS_DEFAULT);
-                    result.putIfAbsent("maxIdle", MAX_IDLE_DEFAULT);
-                    result.putIfAbsent("maxWaitMillis", MAX_WAIT_MILLIS_DEFAULT);
-                    result.putIfAbsent("accessToUnderlyingConnectionAllowed", ACCESS_TO_CONNECTION_ALLOWED_DEFAULT);
-                    result.putIfAbsent("validationQuery", VALIDATION_QUERY_DEFAULT);
+                    for (PoolProperty poolProperty : PoolProperty.values())
+                        result.putIfAbsent(poolProperty.name(), poolProperty.getDefaultValue());
                     return result;
                 }
 

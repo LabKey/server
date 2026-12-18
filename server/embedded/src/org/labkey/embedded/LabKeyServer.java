@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.requireNonNullElse;
@@ -64,19 +65,40 @@ public class LabKeyServer
     private static final String JARS_TO_SCAN = "tomcat.util.scan.StandardJarScanFilter.jarsToScan";
 
     /** Pool settings applied to every JDBC data source unless its configuration sets them */
-    static final Map<String, String> DATA_SOURCE_DEFAULTS = Map.of(
-        "maxTotal", "50",
-        "maxIdle", "10",
-        "maxWaitMillis", "120000",
-        "accessToUnderlyingConnectionAllowed", "true",
-        "validationQuery", "SELECT 1",
+    enum PoolProperty
+    {
+        maxTotal("50", ContextProperties::maxTotal),
+        maxIdle("10", ContextProperties::maxIdle),
+        maxWaitMillis("120000", ContextProperties::maxWaitMillis),
+        accessToUnderlyingConnectionAllowed("true", ContextProperties::accessToUnderlyingConnectionAllowed),
+        validationQuery("SELECT 1", ContextProperties::validationQuery),
         // Kanban 2364: Postgres backends never release cached catalog memory, so recycle idle and long-lived connections
-        "timeBetweenEvictionRunsMillis", "30000",
-        "minEvictableIdleTimeMillis", "300000",
-        "maxConnLifetimeMillis", "3600000",
+        timeBetweenEvictionRunsMillis("30000", ContextProperties::timeBetweenEvictionRunsMillis),
+        minEvictableIdleTimeMillis("300000", ContextProperties::minEvictableIdleTimeMillis),
+        maxConnLifetimeMillis("3600000", ContextProperties::maxConnLifetimeMillis),
         // Otherwise DBCP logs a WARN with a stack trace for every connection that reaches maxConnLifetimeMillis
-        "logExpiredConnections", "false"
-    );
+        logExpiredConnections("false", ContextProperties::logExpiredConnections);
+
+        private final String _defaultValue;
+        private final Function<ContextProperties, Map<Integer, String>> _indexedValues;
+
+        PoolProperty(String defaultValue, Function<ContextProperties, Map<Integer, String>> indexedValues)
+        {
+            _defaultValue = defaultValue;
+            _indexedValues = indexedValues;
+        }
+
+        String getDefaultValue()
+        {
+            return _defaultValue;
+        }
+
+        /** Values from the indexed {@code context.<name>[i]} configuration style, keyed by data source index */
+        Map<Integer, String> getIndexedValues(ContextProperties props)
+        {
+            return _indexedValues.apply(props);
+        }
+    }
 
     public static void main(String[] args)
     {

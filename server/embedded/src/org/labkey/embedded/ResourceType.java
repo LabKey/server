@@ -19,11 +19,10 @@ import org.apache.catalina.core.StandardContext;
 import org.apache.tomcat.util.collections.CaseInsensitiveKeyMap;
 import org.apache.tomcat.util.descriptor.web.ContextResource;
 import org.labkey.bootstrap.ConfigException;
+import org.labkey.embedded.LabKeyServer.PoolProperty;
 
 import javax.sql.DataSource;
 import java.util.Map;
-
-import static org.labkey.embedded.LabKeyServer.DATA_SOURCE_DEFAULTS;
 
 public enum ResourceType
 {
@@ -34,7 +33,8 @@ public enum ResourceType
                 {
                     Map<String, String> result = super.mergeWithDefaults(props);
                     result.putIfAbsent("type", DataSource.class.getName());
-                    DATA_SOURCE_DEFAULTS.forEach(result::putIfAbsent);
+                    for (PoolProperty poolProperty : PoolProperty.values())
+                        result.putIfAbsent(poolProperty.name(), poolProperty.getDefaultValue());
                     return result;
                 }
 

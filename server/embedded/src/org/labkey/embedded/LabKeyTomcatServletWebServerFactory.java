@@ -36,6 +36,7 @@ import org.labkey.embedded.LabKeyServer.CorsProperties;
 import org.labkey.embedded.LabKeyServer.GraphMailProperties;
 import org.labkey.embedded.LabKeyServer.JsonAccessLog;
 import org.labkey.embedded.LabKeyServer.MailProperties;
+import org.labkey.embedded.LabKeyServer.PoolProperty;
 import org.labkey.embedded.LabKeyServer.ServerSslProperties;
 import org.labkey.embedded.LabKeyServer.TomcatProperties;
 import org.springframework.boot.tomcat.TomcatWebServer;
@@ -340,15 +341,11 @@ class LabKeyTomcatServletWebServerFactory extends TomcatServletWebServerFactory
             dataSourceResource.setProperty("password", props.password().get(i));
             dataSourceResource.setProperty("username", props.username().get(i));
 
-            setPoolProperty(dataSourceResource, "maxTotal", props.maxTotal(), i);
-            setPoolProperty(dataSourceResource, "maxIdle", props.maxIdle(), i);
-            setPoolProperty(dataSourceResource, "maxWaitMillis", props.maxWaitMillis(), i);
-            setPoolProperty(dataSourceResource, "accessToUnderlyingConnectionAllowed", props.accessToUnderlyingConnectionAllowed(), i);
-            setPoolProperty(dataSourceResource, "validationQuery", props.validationQuery(), i);
-            setPoolProperty(dataSourceResource, "timeBetweenEvictionRunsMillis", props.timeBetweenEvictionRunsMillis(), i);
-            setPoolProperty(dataSourceResource, "minEvictableIdleTimeMillis", props.minEvictableIdleTimeMillis(), i);
-            setPoolProperty(dataSourceResource, "maxConnLifetimeMillis", props.maxConnLifetimeMillis(), i);
-            setPoolProperty(dataSourceResource, "logExpiredConnections", props.logExpiredConnections(), i);
+            for (PoolProperty poolProperty : PoolProperty.values())
+            {
+                String name = poolProperty.name();
+                dataSourceResource.setProperty(name, getPropValue(poolProperty.getIndexedValues(props), i, poolProperty.getDefaultValue(), name));
+            }
 
             // These two properties are handled differently, as separate parameters
             String displayName = getPropValue(props.displayName(), i, null, "displayName");
@@ -391,11 +388,6 @@ class LabKeyTomcatServletWebServerFactory extends TomcatServletWebServerFactory
                 resourceType.addResource(name, entry.getValue(), context);
             }
         }
-    }
-
-    private void setPoolProperty(ContextResource resource, String propName, Map<Integer, String> propValues, int resourceKey)
-    {
-        resource.setProperty(propName, getPropValue(propValues, resourceKey, LabKeyServer.DATA_SOURCE_DEFAULTS.get(propName), propName));
     }
 
     private String getPropValue(Map<Integer, String> propValues, Integer resourceKey, String defaultValue, String propName)

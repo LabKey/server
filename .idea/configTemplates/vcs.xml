@@ -26,8 +26,12 @@
           <option name="linkRegexp" value="https://github.com/LabKey/internal-issues/issues/$3" />
         </IssueNavigationLink>
         <IssueNavigationLink>
-          <option name="issueRegexp" value="(Kanban|Kanban Issue)( +#)([0-9]+)" />
+          <option name="issueRegexp" value="(Kanban|Kanban Issue)( +#?)([0-9]+)" />
           <option name="linkRegexp" value="https://github.com/LabKey/kanban/issues/$3" />
+        </IssueNavigationLink>
+        <IssueNavigationLink>
+          <option name="issueRegexp" value="(LabKey/[\w.-]+)#([0-9]+)" />
+          <option name="linkRegexp" value="https://github.com/$1/issues/$2" />
         </IssueNavigationLink>
       </list>
     </option>

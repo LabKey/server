@@ -133,7 +133,7 @@ dependencies {
     implementation "software.amazon.awssdk:ssm:${awsSdkVersion}"
     implementation "software.amazon.awssdk:sso:${awsSdkVersion}"
     implementation "software.amazon.awssdk:ssooidc:${awsSdkVersion}"
-    // For cloudServices; S3 static initializers register names in identity-spi, so a webapp-loaded copy collides with itself after a DevTools restart
+    // For cloudServices; S3 static initializers register names in identity-spi, so a webapp-loaded copy collides with itself after a DevTools (dev mode) restart
     implementation "software.amazon.awssdk:s3:${awsSdkVersion}"
 
     implementation "commons-io:commons-io:${commonsIoVersion}"

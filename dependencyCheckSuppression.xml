@@ -92,10 +92,10 @@
     </suppress>
 
     <!--
-    False positive - this CVE covers MSAL libraries across multiple languages (Java, JavaScript, .NET, Python),
+    False positives - these CVEs cover MSAL libraries across multiple languages (Java, JavaScript, .NET, Python),
     each versioned independently. The scanner conflates the Java msal4j library with the JavaScript
-    @azure/msal-browser/@azure/msal-node libraries. It was fixed in msal4j 1.15.1; our version (1.23.1+)
-    is not affected.
+    @azure/msal-browser/@azure/msal-node libraries. CVE-2024-35255 was fixed in msal4j 1.15.1; our version (1.23.1+)
+    is not affected. CVE-2026-109461 is MSAL for Node.js only.
     -->
     <suppress>
         <notes><![CDATA[
@@ -103,6 +103,7 @@
         ]]></notes>
         <packageUrl regex="true">^pkg:maven/com\.microsoft\.azure/msal4j@.*$</packageUrl>
         <vulnerabilityName>CVE-2024-35255</vulnerabilityName>
+        <vulnerabilityName>CVE-2026-109461</vulnerabilityName>
     </suppress>
 
     <!--

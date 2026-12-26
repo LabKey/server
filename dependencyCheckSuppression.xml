@@ -60,13 +60,6 @@
     -->
     <suppress>
         <notes><![CDATA[
-        file name: provisioning-2.1.0-api.jar
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.labkey\.api/provisioning@.*$</packageUrl>
-        <cpe>cpe:/a:labkey:labkey_server</cpe>
-    </suppress>
-    <suppress>
-        <notes><![CDATA[
         file name: labkey-client-api-7.0.0.jar
         ]]></notes>
         <packageUrl regex="true">^pkg:maven/org\.labkey\.api/labkey-client-api@.*$</packageUrl>
@@ -78,17 +71,6 @@
         ]]></notes>
         <packageUrl regex="true">^pkg:maven/org\.labkey\.api/labkey-api-jdbc@.*$</packageUrl>
         <cpe>cpe:/a:labkey:labkey_server</cpe>
-    </suppress>
-
-    <!--
-    False positives from CVEs in the bzip2 Debian package
-    -->
-    <suppress>
-        <notes><![CDATA[
-        file name: bzip2-0.9.1.jar
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.itadaki/bzip2@.*$</packageUrl>
-        <cpe>cpe:/a:bzip2_project:bzip2</cpe>
     </suppress>
 
     <!--
@@ -195,42 +177,13 @@
         <cpe>cpe:/a:opentelemetry:opentelemetry</cpe>
     </suppress>
 
-    <!--
-    [FP]: 'dev.cel/protobuf' collides with other protobuf libraries
-    https://github.com/dependency-check/DependencyCheck/issues/8735
-    -->
-    <suppress>
-        <notes><![CDATA[
-    file name: protobuf-0.13.0.jar
-    ]]></notes>
-        <packageUrl regex="true">^pkg:maven/dev\.cel/protobuf@.*$</packageUrl>
-        <cpe>cpe:/a:google:protobuf-java</cpe>
-    </suppress>
-    <suppress>
-        <notes><![CDATA[
-    file name: protobuf-0.13.0.jar
-    ]]></notes>
-        <packageUrl regex="true">^pkg:maven/dev\.cel/protobuf@.*$</packageUrl>
-        <cpe>cpe:/a:protobuf:protobuf</cpe>
-    </suppress>
-
     <!-- Error Prone's dataflow library shades an old Guava; it runs only inside javac and never ships -->
     <suppress>
         <notes><![CDATA[
    file name: dataflow-errorprone-3.41.0-eisop1.jar (shaded: com.google.guava:guava:30.1.1-jre)
    ]]></notes>
-        <filePath regex="true">.*/dataflow-errorprone-[^/]*\.jar/META-INF/maven/com\.google\.guava/guava/pom\.xml</filePath>
+        <filePath regex="true">.*[\\/]dataflow-errorprone-[^\\/]*\.jar[\\/]META-INF/maven/com\.google\.guava/guava/pom\.xml</filePath>
         <cve>CVE-2023-2976</cve>
         <cve>CVE-2020-8908</cve>
-    </suppress>
-
-    <!-- [FP]: NVD's "5.5-beta1 and earlier" range matches the 5.5 GA release; both CVEs were fixed in 5.4.3 -->
-    <suppress>
-        <notes><![CDATA[
-   file name: httpcore5-5.5.jar, httpcore5-h2-5.5.jar
-   ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.apache\.httpcomponents\.core5/httpcore5(-h2)?@5\.5$</packageUrl>
-        <cve>CVE-2026-54399</cve>
-        <cve>CVE-2026-54428</cve>
     </suppress>
 </suppressions>

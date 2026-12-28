@@ -134,6 +134,8 @@ dependencies {
     }
 
     runtimeOnly "org.apache.tomcat.embed:tomcat-embed-jasper:${apacheTomcatVersion}"
+    // Transitive via tomcat-embed-jasper, but declared so it appears on the credits page
+    runtimeOnly "org.eclipse.jdt:ecj:${ecjVersion}"
     runtimeOnly("org.apache.tomcat:tomcat-dbcp:${apacheTomcatVersion}") {
         exclude group: "org.apache.tomcat", module: "tomcat-juli"
     }
@@ -329,6 +331,15 @@ List<ExternalDependency> credits = [
         ExternalDependency.APACHE_2_LICENSE_NAME,
         ExternalDependency.APACHE_2_LICENSE_URL,
         "Database connection pooling"
+    ),
+    new ExternalDependency(
+        "org.eclipse.jdt:ecj:${ecjVersion}",
+        "Eclipse Compiler for Java",
+        "Eclipse Foundation",
+        "https://eclipse.dev/jdt/",
+        "Eclipse Public License 2.0",
+        "https://www.eclipse.org/legal/epl-2.0/",
+        "Compiles JSPs for the JSP engine"
     ),
     new ExternalDependency(
         "org.apache.logging.log4j:log4j-core:${log4j2Version}",

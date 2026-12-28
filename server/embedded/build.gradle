@@ -1,6 +1,9 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.labkey.gradle.plugin.extension.ServerDeployExtension
 import org.labkey.gradle.task.CheckForVersionConflicts
+import org.labkey.gradle.task.WriteDependenciesFile
 import org.labkey.gradle.util.BuildUtils
+import org.labkey.gradle.util.ExternalDependency
 import org.labkey.gradle.util.GroupNames
 import org.labkey.gradle.util.PomFileHelper
 
@@ -30,6 +33,11 @@ configurations {
         extendsFrom developmentOnly
     }
     embedded
+    creditedDependencies {
+        extendsFrom implementation, runtimeOnly
+        canBeConsumed = false
+        transitive = false
+    }
 }
 
 configurations.configureEach {
@@ -41,6 +49,10 @@ dependencies {
     // Needed to support composite Log4j2 plugins using JSONLayout elements
     implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonDatabindVersion}"
     implementation "com.fasterxml.jackson.core:jackson-annotations:${jacksonAnnotationsVersion}"
+
+    // Transitive via the starters, but declared so they appear on the credits page
+    implementation "org.springframework.boot:spring-boot:${springBootVersion}"
+    implementation "org.springframework.boot:spring-boot-tomcat:${springBootVersion}"
 
     // Pull in Tomcat as a servlet container, without Spring MVC
     implementation("org.springframework.boot:spring-boot-starter-tomcat:${springBootVersion}") {
@@ -153,6 +165,242 @@ dependencies {
 }
 
 BuildUtils.addLabKeyDependency(project: project, config: "implementation", depProjectPath: BuildUtils.getBootstrapProjectPath(gradle))
+
+// Every direct dependency packaged in the embedded jar must have an entry here; writeEmbeddedCredits fails otherwise
+List<ExternalDependency> credits = [
+    new ExternalDependency(
+        "com.fasterxml.jackson.core:jackson-annotations:${jacksonAnnotationsVersion}",
+        "Jackson Annotations",
+        "FasterXML",
+        "https://github.com/FasterXML/jackson",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Annotations used by Jackson 2 and Jackson 3"
+    ),
+    new ExternalDependency(
+        "com.fasterxml.jackson.core:jackson-databind:${jacksonDatabindVersion}",
+        "Jackson 2 Databind",
+        "FasterXML",
+        "https://github.com/FasterXML/jackson",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "JSON support for Log4j layouts"
+    ),
+    new ExternalDependency(
+        "tools.jackson.core:jackson-core:${jackson3Version}",
+        "Jackson 3 Core",
+        "FasterXML",
+        "https://github.com/FasterXML/jackson",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "JSON support for Spring Boot"
+    ),
+    new ExternalDependency(
+        "tools.jackson.core:jackson-databind:${jackson3Version}",
+        "Jackson 3 Databind",
+        "FasterXML",
+        "https://github.com/FasterXML/jackson",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "JSON support for Spring Boot"
+    ),
+    new ExternalDependency(
+        "org.springframework.boot:spring-boot:${springBootVersion}",
+        "Spring Boot",
+        "Spring",
+        "https://spring.io/projects/spring-boot",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Application startup and configuration"
+    ),
+    new ExternalDependency(
+        "org.springframework.boot:spring-boot-tomcat:${springBootVersion}",
+        "Spring Boot Tomcat",
+        "Spring",
+        "https://spring.io/projects/spring-boot",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Embedded Tomcat integration"
+    ),
+    new ExternalDependency(
+        "org.springframework:spring-aop:${springVersion}",
+        "Spring Framework",
+        "Spring",
+        "https://spring.io/projects/spring-framework",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Spring Boot dependency"
+    ),
+    new ExternalDependency(
+        "org.springframework:spring-beans:${springVersion}",
+        "Spring Framework",
+        "Spring",
+        "https://spring.io/projects/spring-framework",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Spring Boot dependency"
+    ),
+    new ExternalDependency(
+        "org.springframework:spring-context:${springVersion}",
+        "Spring Framework",
+        "Spring",
+        "https://spring.io/projects/spring-framework",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Spring Boot dependency"
+    ),
+    new ExternalDependency(
+        "org.springframework:spring-core:${springVersion}",
+        "Spring Framework",
+        "Spring",
+        "https://spring.io/projects/spring-framework",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Spring Boot dependency"
+    ),
+    new ExternalDependency(
+        "org.springframework:spring-expression:${springVersion}",
+        "Spring Framework",
+        "Spring",
+        "https://spring.io/projects/spring-framework",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Spring Boot dependency"
+    ),
+    new ExternalDependency(
+        "org.springframework:spring-web:${springVersion}",
+        "Spring Framework",
+        "Spring",
+        "https://spring.io/projects/spring-framework",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Spring Boot dependency"
+    ),
+    new ExternalDependency(
+        "org.apache.tomcat.embed:tomcat-embed-core:${apacheTomcatVersion}",
+        "Tomcat",
+        "Apache",
+        "https://tomcat.apache.org/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Servlet container"
+    ),
+    new ExternalDependency(
+        "org.apache.tomcat.embed:tomcat-embed-el:${apacheTomcatVersion}",
+        "Tomcat",
+        "Apache",
+        "https://tomcat.apache.org/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Expression Language implementation"
+    ),
+    new ExternalDependency(
+        "org.apache.tomcat.embed:tomcat-embed-jasper:${apacheTomcatVersion}",
+        "Tomcat",
+        "Apache",
+        "https://tomcat.apache.org/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "JSP engine"
+    ),
+    new ExternalDependency(
+        "org.apache.tomcat.embed:tomcat-embed-websocket:${apacheTomcatVersion}",
+        "Tomcat",
+        "Apache",
+        "https://tomcat.apache.org/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "WebSocket implementation"
+    ),
+    new ExternalDependency(
+        "org.apache.tomcat:tomcat-annotations-api:${apacheTomcatVersion}",
+        "Tomcat",
+        "Apache",
+        "https://tomcat.apache.org/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Jakarta annotations"
+    ),
+    new ExternalDependency(
+        "org.apache.tomcat:tomcat-dbcp:${apacheTomcatVersion}",
+        "Tomcat",
+        "Apache",
+        "https://tomcat.apache.org/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Database connection pooling"
+    ),
+    new ExternalDependency(
+        "org.apache.logging.log4j:log4j-core:${log4j2Version}",
+        "Log4j",
+        "Apache",
+        "https://logging.apache.org/log4j/2.x/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Logging"
+    ),
+    new ExternalDependency(
+        "org.apache.logging.log4j:log4j-slf4j2-impl:${log4j2Version}",
+        "Log4j",
+        "Apache",
+        "https://logging.apache.org/log4j/2.x/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Routes SLF4J logging to Log4j"
+    ),
+    new ExternalDependency(
+        "software.amazon.awssdk:ssm:${awsSdkVersion}",
+        "AWS SDK for Java",
+        "Amazon",
+        "https://aws.amazon.com/sdk-for-java/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Reads configuration from AWS Parameter Store"
+    ),
+    new ExternalDependency(
+        "software.amazon.awssdk:sso:${awsSdkVersion}",
+        "AWS SDK for Java",
+        "Amazon",
+        "https://aws.amazon.com/sdk-for-java/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "AWS single sign-on"
+    ),
+    new ExternalDependency(
+        "software.amazon.awssdk:ssooidc:${awsSdkVersion}",
+        "AWS SDK for Java",
+        "Amazon",
+        "https://aws.amazon.com/sdk-for-java/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "AWS single sign-on"
+    ),
+    new ExternalDependency(
+        "commons-io:commons-io:${commonsIoVersion}",
+        "Commons IO",
+        "Apache",
+        "https://commons.apache.org/proper/commons-io/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "File and stream utilities"
+    )
+]
+
+def writeEmbeddedCredits = project.tasks.register("writeEmbeddedCredits", WriteDependenciesFile) {
+    WriteDependenciesFile task ->
+        task.description = "Write a list of the embedded server's direct external dependencies for display on the credits page"
+        task.externalDependencies.set(credits.collectEntries { [it.coordinates, it] })
+        task.artifactIds.set(project.configurations.creditedDependencies.incoming.artifacts.resolvedArtifacts.map { artifacts ->
+            artifacts.collect { it.id }.findAll {
+                def component = it.componentIdentifier
+                // Starters are empty jars that bootJar doesn't package
+                component instanceof ModuleComponentIdentifier && !component.group.startsWith("org.labkey") && !component.module.startsWith("spring-boot-starter")
+            }
+        })
+        task.jarsTxtFile.set(project.layout.buildDirectory.file("generated/credits/credits/embedded-jars.txt"))
+}
+
+sourceSets.main.resources.srcDir(project.files(project.layout.buildDirectory.dir("generated/credits")).builtBy(writeEmbeddedCredits))
 
 project.tasks.register(
     "checkVersionConflicts", CheckForVersionConflicts)

@@ -36,6 +36,7 @@ import org.labkey.embedded.LabKeyServer.CorsProperties;
 import org.labkey.embedded.LabKeyServer.GraphMailProperties;
 import org.labkey.embedded.LabKeyServer.JsonAccessLog;
 import org.labkey.embedded.LabKeyServer.MailProperties;
+import org.labkey.embedded.LabKeyServer.PoolProperty;
 import org.labkey.embedded.LabKeyServer.ServerSslProperties;
 import org.labkey.embedded.LabKeyServer.TomcatProperties;
 import org.springframework.boot.tomcat.TomcatWebServer;
@@ -340,11 +341,11 @@ class LabKeyTomcatServletWebServerFactory extends TomcatServletWebServerFactory
             dataSourceResource.setProperty("password", props.password().get(i));
             dataSourceResource.setProperty("username", props.username().get(i));
 
-            dataSourceResource.setProperty("maxTotal", getPropValue(props.maxTotal(), i, LabKeyServer.MAX_TOTAL_CONNECTIONS_DEFAULT, "maxTotal"));
-            dataSourceResource.setProperty("maxIdle", getPropValue(props.maxIdle(), i, LabKeyServer.MAX_IDLE_DEFAULT, "maxIdle"));
-            dataSourceResource.setProperty("maxWaitMillis", getPropValue(props.maxWaitMillis(), i, LabKeyServer.MAX_WAIT_MILLIS_DEFAULT, "maxWaitMillis"));
-            dataSourceResource.setProperty("accessToUnderlyingConnectionAllowed", getPropValue(props.accessToUnderlyingConnectionAllowed(), i, LabKeyServer.ACCESS_TO_CONNECTION_ALLOWED_DEFAULT, "accessToUnderlyingConnectionAllowed"));
-            dataSourceResource.setProperty("validationQuery", getPropValue(props.validationQuery(), i, LabKeyServer.VALIDATION_QUERY_DEFAULT, "validationQuery"));
+            for (PoolProperty poolProperty : PoolProperty.values())
+            {
+                String name = poolProperty.name();
+                dataSourceResource.setProperty(name, getPropValue(poolProperty.getIndexedValues(props), i, poolProperty.getDefaultValue(), name));
+            }
 
             // These two properties are handled differently, as separate parameters
             String displayName = getPropValue(props.displayName(), i, null, "displayName");

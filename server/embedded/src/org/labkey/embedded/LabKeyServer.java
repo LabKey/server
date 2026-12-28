@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.requireNonNullElse;
@@ -63,11 +64,41 @@ public class LabKeyServer
     private static final String JARS_TO_SKIP = "tomcat.util.scan.StandardJarScanFilter.jarsToSkip";
     private static final String JARS_TO_SCAN = "tomcat.util.scan.StandardJarScanFilter.jarsToScan";
 
-    static final String MAX_TOTAL_CONNECTIONS_DEFAULT = "50";
-    static final String MAX_IDLE_DEFAULT = "10";
-    static final String MAX_WAIT_MILLIS_DEFAULT = "120000";
-    static final String ACCESS_TO_CONNECTION_ALLOWED_DEFAULT = "true";
-    static final String VALIDATION_QUERY_DEFAULT = "SELECT 1";
+    /** Pool settings applied to every JDBC data source unless its configuration sets them */
+    enum PoolProperty
+    {
+        maxTotal("50", ContextProperties::maxTotal),
+        maxIdle("10", ContextProperties::maxIdle),
+        maxWaitMillis("120000", ContextProperties::maxWaitMillis),
+        accessToUnderlyingConnectionAllowed("true", ContextProperties::accessToUnderlyingConnectionAllowed),
+        validationQuery("SELECT 1", ContextProperties::validationQuery),
+        // Kanban 2364: Postgres backends never release cached catalog memory, so recycle idle and long-lived connections
+        timeBetweenEvictionRunsMillis("30000", ContextProperties::timeBetweenEvictionRunsMillis),
+        minEvictableIdleTimeMillis("300000", ContextProperties::minEvictableIdleTimeMillis),
+        maxConnLifetimeMillis("3600000", ContextProperties::maxConnLifetimeMillis),
+        // Otherwise DBCP logs a WARN with a stack trace for every connection that reaches maxConnLifetimeMillis
+        logExpiredConnections("false", ContextProperties::logExpiredConnections);
+
+        private final String _defaultValue;
+        private final Function<ContextProperties, Map<Integer, String>> _indexedValues;
+
+        PoolProperty(String defaultValue, Function<ContextProperties, Map<Integer, String>> indexedValues)
+        {
+            _defaultValue = defaultValue;
+            _indexedValues = indexedValues;
+        }
+
+        String getDefaultValue()
+        {
+            return _defaultValue;
+        }
+
+        /** Values from the indexed {@code context.<name>[i]} configuration style, keyed by data source index */
+        Map<Integer, String> getIndexedValues(ContextProperties props)
+        {
+            return _indexedValues.apply(props);
+        }
+    }
 
     public static void main(String[] args)
     {
@@ -288,6 +319,10 @@ public class LabKeyServer
         Map<Integer, String> maxWaitMillis,
         Map<Integer, String> accessToUnderlyingConnectionAllowed,
         Map<Integer, String> validationQuery,
+        Map<Integer, String> timeBetweenEvictionRunsMillis,
+        Map<Integer, String> minEvictableIdleTimeMillis,
+        Map<Integer, String> maxConnLifetimeMillis,
+        Map<Integer, String> logExpiredConnections,
         Map<Integer, String> displayName,
         Map<Integer, String> logQueries,
         Map<String, Map<String, Map<String, String>>> resources,

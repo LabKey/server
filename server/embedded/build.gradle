@@ -147,6 +147,8 @@ dependencies {
     implementation "software.amazon.awssdk:ssm:${awsSdkVersion}"
     implementation "software.amazon.awssdk:sso:${awsSdkVersion}"
     implementation "software.amazon.awssdk:ssooidc:${awsSdkVersion}"
+    // For cloudServices; S3 static initializers register names in identity-spi, so a webapp-loaded copy collides with itself after a DevTools (dev mode) restart
+    implementation "software.amazon.awssdk:s3:${awsSdkVersion}"
 
     implementation "commons-io:commons-io:${commonsIoVersion}"
     implementation "org.apache.logging.log4j:log4j-core:${log4j2Version}"
@@ -385,6 +387,15 @@ List<ExternalDependency> credits = [
         ExternalDependency.APACHE_2_LICENSE_NAME,
         ExternalDependency.APACHE_2_LICENSE_URL,
         "AWS single sign-on"
+    ),
+    new ExternalDependency(
+        "software.amazon.awssdk:s3:${awsSdkVersion}",
+        "AWS SDK for Java",
+        "Amazon",
+        "https://aws.amazon.com/sdk-for-java/",
+        ExternalDependency.APACHE_2_LICENSE_NAME,
+        ExternalDependency.APACHE_2_LICENSE_URL,
+        "Access to Amazon S3 storage"
     ),
     new ExternalDependency(
         "commons-io:commons-io:${commonsIoVersion}",
